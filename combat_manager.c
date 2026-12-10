@@ -79,14 +79,17 @@ int EstKO(const Creature * creature) {
 }
 
 int CreatureAttaque(Combat * combat, Camp camp, int num_capacite) {
-    Creature * attaquant = (camp == CAMP_JOUEUR) ? combat->current_creature_joueur1 : combat->current_creature_joueur2;
-    Creature * cible     = (camp == CAMP_JOUEUR) ? combat->current_creature_joueur2 : combat->current_creature_joueur1;
-    if (EstKO(attaquant) && num_capacite > attaquant->nb_capacites) {
+    const Creature * attaquant = (camp == CAMP_JOUEUR) ? combat->current_creature_joueur1 : combat->current_creature_joueur2;
+    const Creature * cible     = (camp == CAMP_JOUEUR) ? combat->current_creature_joueur2 : combat->current_creature_joueur1;
+    if (EstKO(attaquant) || num_capacite < 0 || 
+        num_capacite >= attaquant->nb_capacites) {
         printf("L'attaquant est mort ou son attaque n'est pas trouvée.\n");
         return 0;
     }
-    Capacite * capacite = trouver_capacite(attaquant->capacites[num_capacite]);
-    
+    const Capacite * cap = trouver_capacite(attaquant->capacites[num_capacite]);
+    if(cap == NULL) return 0;
+    cap->effet(attaquant, cible);
+    return 1;
 }
 
 void CreatureSwitch(Combat * current_combat) {
