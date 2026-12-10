@@ -4,15 +4,31 @@
 #include "combat_manager.h"
 #include "progression.h"
 
-static void ViderLigne(void) {
+ void ViderLigne(void) {
     int c;
     while ((c = getchar()) != '\n' && c != EOF)
         ;
 }
 
-static void FinDeSaisie(void) {
+ void FinDeSaisie(void) {
     printf("\nFin de la saisie.\n");
     exit(EXIT_FAILURE);
+}
+
+int LireEntier(int min, int max) {
+    int valeur;
+    int lu;
+
+    while (1) {
+        printf("Ton choix (%d-%d) : ", min, max);
+        lu = scanf("%d", &valeur);
+        if (lu == EOF)
+            FinDeSaisie();
+        ViderLigne();
+        if (lu == 1 && valeur >= min && valeur <= max)
+            return valeur;
+        printf("Choix invalide.\n");
+    }
 }
 
 int CreerCombat(Combat * combat, Perso * perso1, Perso * perso2,
@@ -130,16 +146,18 @@ int CreatureAttaque(Combat * combat, Camp camp, int num_capacite) {
 
 int NbCreaturesDebout(const Perso * perso) {
     int nb = 0;
+    int i;
     if (perso == NULL)
         return 0;
-    for (int i = 0; i < perso->nb_creature_equipe; i++)
+    for (i = 0; i < perso->nb_creature_equipe; i++)
         if (!EstKO(&perso->equipe_creature[i]))
             nb++;
     return nb;
 }
 
-static int PremiereDebout(const Perso * perso) {
-    for (int i = 0; i < perso->nb_creature_equipe; i++)
+int PremiereDebout(const Perso * perso) {
+    int i;
+    for (i = 0; i < perso->nb_creature_equipe; i++)
         if (!EstKO(&perso->equipe_creature[i]))
             return i;
     return -1;
@@ -207,18 +225,18 @@ int CreatureRecruit(Combat * combat) {
     return 1;
 }
 
-static int CombatTermine(const Combat * combat) {
+int CombatTermine(const Combat * combat) {
     return EstKO(combat->current_creature_joueur1)
         || EstKO(combat->current_creature_joueur2);
 }
 
-static int Gagnant(const Combat * combat) {
+int Gagnant(const Combat * combat) {
     if (EstKO(combat->current_creature_joueur2))
         return CAMP_JOUEUR;
     return CAMP_ADVERSAIRE;
 }
 
-static void RemplacerAuto(Combat * combat, Camp camp) {
+void RemplacerAuto(Combat * combat, Camp camp) {
     Perso * perso = (camp == CAMP_JOUEUR) ? combat->joueur1 : combat->joueur2;
     if (perso != NULL && NbCreaturesDebout(perso) > 0)
         CreatureSwitch(combat, camp, PremiereDebout(perso));
@@ -242,7 +260,7 @@ int CombatAuto(Combat * combat, int max_rounds) {
     return Gagnant(combat);
 }
 
-static void RemplacerJoueur(Combat * combat) {
+void RemplacerJoueur(Combat * combat) {
     if (NbCreaturesDebout(combat->joueur1) == 0)
         return;
     printf("%s est KO ! Choisis une autre creature.\n", combat->current_creature_joueur1->nom);
@@ -346,9 +364,9 @@ int ChoseAttaque(const Creature * creature) {
         printf("%s ne connait aucune capacite.\n", creature->nom);
         return -1;
     }
-
+    int i;
     printf("Capacites de %s :\n", creature->nom);
-    for (int i = 0; i < creature->nb_capacites; i++)
+    for (i = 0; i < creature->nb_capacites; i++)
         printf("  %d. %s\n", i + 1, creature->capacites[i]);
 
     return LireEntier(1, creature->nb_capacites) - 1;
@@ -362,8 +380,8 @@ int ChoixAdversaire(const Creature * creature) {
 
 int ChoseNextCreature(const Perso * perso, const Creature * actuelle) {
     int disponibles = 0;
-
-    for (int i = 0; i < perso->nb_creature_equipe; i++) {
+    int i;
+    for (i = 0; i < perso->nb_creature_equipe; i++) {
         const Creature * c = &perso->equipe_creature[i];
         if (!EstKO(c) && c != actuelle)
             disponibles++;
@@ -372,9 +390,8 @@ int ChoseNextCreature(const Perso * perso, const Creature * actuelle) {
         printf("Aucune autre creature n'est en etat de se battre.\n");
         return -1;
     }
-
     printf("Equipe de %s :\n", perso->nom);
-    for (int i = 0; i < perso->nb_creature_equipe; i++) {
+    for (i = 0; i < perso->nb_creature_equipe; i++) {
         const Creature * c = &perso->equipe_creature[i];
         printf("  %d. %s N.%d (%s) %d/%d PV%s\n", i + 1, c->nom, c->niveau,
                nom_du_type(c->type), c->pv, c->pv_max,

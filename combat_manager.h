@@ -65,5 +65,7 @@ int ChoseNextCreature(const Perso * perso, const Creature * actuelle);
 
 void InfligerDegats(Creature * cible, int degats);
 int EstKO(const Creature * creature);
+int LireEntier(int min, int max);
+
 
 #endif

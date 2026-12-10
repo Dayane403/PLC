@@ -31,6 +31,7 @@ void GagnerXP(Creature * creature, int xp) {
 }
 
 void SoignerEquipe(Perso * perso) {
-    for (int i = 0; i < perso->nb_creature_equipe; i++)
+    int i;
+    for (i = 0; i < perso->nb_creature_equipe; i++)
         perso->equipe_creature[i].pv = perso->equipe_creature[i].pv_max;
 }

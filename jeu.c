@@ -17,7 +17,7 @@
 #define CHANCE_RENCONTRE 30
 #define NB_CREATURES_DRESSEUR 2
 
-static int ChargerModeles(Creature modeles[]) {
+int ChargerModeles(Creature modeles[]) {
     int nb = 0;
 
     creer_flamby(&modeles[nb++]);
@@ -27,29 +27,17 @@ static int ChargerModeles(Creature modeles[]) {
     return nb;
 }
 
-static void ViderLigne(void) {
-    int c;
-    while ((c = getchar()) != '\n' && c != EOF)
-        ;
-}
-
-static void FinDeSaisie(void) {
-    printf("\nFin de la saisie.\n");
-    exit(EXIT_FAILURE);
-}
-
 char LireCommande(void) {
-    int c;
-
+    char cmd;
     printf("> ");
-    do {
-        c = getchar();
-    } while (c == ' ' || c == '\t');
-    if (c == EOF)
+    if (scanf(" %c", &cmd) != 1) {
         FinDeSaisie();
-    if (c != '\n')
-        ViderLigne();
-    return (char)tolower(c);
+    }
+    if (cmd >= 'A' && cmd <= 'Z') {
+        cmd = cmd + ('a' - 'A');
+    }
+    ViderLigne();
+    return cmd;
 }
 
 int LireEntier(int min, int max) {
@@ -68,7 +56,7 @@ int LireEntier(int min, int max) {
     }
 }
 
-static void VerifierCapacites(void) {
+void VerifierCapacites(void) {
     if (trouver_capacite("Charge") == NULL) {
         Capacite charge = {
             .nom = "Charge",
@@ -82,27 +70,22 @@ static void VerifierCapacites(void) {
     }
 }
 
-static void LireNom(char nom[], int taille) {
+void LireNom(char nom[]) {
     printf("Ton nom : ");
-    if (fgets(nom, taille, stdin) == NULL) {
+
+    if (scanf("%29s", nom) != 1) {
         printf("\nFin de la saisie.\n");
         exit(EXIT_FAILURE);
     }
-    if (strchr(nom, '\n') == NULL) {
-        int c;
-        while ((c = getchar()) != '\n' && c != EOF)
-            ;
-    }
-    nom[strcspn(nom, "\n")] = '\0';
-    if (nom[0] == '\0')
-        snprintf(nom, taille, "%s", "Sacha");
+    ViderLigne();
+
 }
 
-static void ChoisirStarter(Perso * joueur, const Creature modeles[]) {
+void ChoisirStarter(Perso * joueur, const Creature modeles[]) {
     Creature starter;
-
+    int i;
     printf("\nChoisis ta premiere creature :\n");
-    for (int i = 0; i < NB_STARTERS; i++)
+    for (i = 0; i < NB_STARTERS; i++)
         printf("  %d. %s (%s)\n", i + 1, modeles[i].nom, nom_du_type(modeles[i].type));
     int choix = LireEntier(1, NB_STARTERS) - 1;
 
@@ -110,14 +93,14 @@ static void ChoisirStarter(Perso * joueur, const Creature modeles[]) {
     AddCreatureToTeam(joueur, &starter);
 }
 
-static int NiveauSauvage(const Perso * joueur) {
+int NiveauSauvage(const Perso * joueur) {
     int niveau = perso_niveau_max(joueur) - 1 - rand() % 2;
     if (niveau < 1)
         niveau = 1;
     return niveau;
 }
 
-static int CombatSauvage(Perso * joueur, const Creature modeles[], int nb_modeles) {
+int CombatSauvage(Perso * joueur, const Creature modeles[], int nb_modeles) {
     Creature sauvage;
     Combat combat;
 
@@ -130,12 +113,12 @@ static int CombatSauvage(Perso * joueur, const Creature modeles[], int nb_modele
     return CombatJoueur(&combat);
 }
 
-static int CombatContreDresseur(Perso * joueur, const Creature modeles[], int nb_modeles) {
+int CombatContreDresseur(Perso * joueur, const Creature modeles[], int nb_modeles) {
     Perso dresseur;
     Combat combat;
-
+    int i;
     CreerPerso(&dresseur, "Le dresseur");
-    for (int i = 0; i < NB_CREATURES_DRESSEUR; i++) {
+    for (i = 0; i < NB_CREATURES_DRESSEUR; i++) {
         creer_creature_sauvage(&dresseur.equipe_creature[i], modeles, nb_modeles,
                                perso_niveau_max(joueur));
         dresseur.nb_creature_equipe++;
@@ -149,7 +132,7 @@ static int CombatContreDresseur(Perso * joueur, const Creature modeles[], int nb
     return CombatJoueur(&combat);
 }
 
-static void AfficherAide(int niveau_zone) {
+void AfficherAide(int niveau_zone) {
     printf("\nCommandes : z q s d pour se deplacer, e equipe, c se soigner (au depart),\n");
     printf("            h aide, x quitter\n");
     printf("Carte : @ toi, # mur, H hautes herbes, D dresseur,\n");

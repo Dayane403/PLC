@@ -2,7 +2,7 @@
 #include <assert.h>
 #include "combat_manager.h"
 
-static void test_aquali_gagne(void)
+void test_aquali_gagne(void)
 {
     Perso joueur;
     Creature flamby, aquali;
@@ -26,7 +26,7 @@ static void test_aquali_gagne(void)
     assert(aquali.pv == 3);
 }
 
-static void test_joueur_gagne(void)
+void test_joueur_gagne(void)
 {
     Perso joueur;
     Creature flamby, sauvage;
@@ -45,7 +45,7 @@ static void test_joueur_gagne(void)
     assert(joueur.equipe_creature[0].pv == 4);
 }
 
-static void test_attaques_refusees(void)
+void test_attaques_refusees(void)
 {
     Perso joueur;
     Creature flamby, aquali;
@@ -67,7 +67,7 @@ static void test_attaques_refusees(void)
     assert(joueur.equipe_creature[0].pv == 40);
 }
 
-static void test_limite_de_tours(void)
+void test_limite_de_tours(void)
 {
     Perso joueur;
     Creature muet1, muet2;
@@ -85,7 +85,7 @@ static void test_limite_de_tours(void)
     assert(muet2.pv == 20);
 }
 
-static void test_choix_adversaire(void)
+void test_choix_adversaire(void)
 {
     Creature flamby, muet;
     int vus[NB_CAPACITES_MAX] = {0};
@@ -94,8 +94,8 @@ static void test_choix_adversaire(void)
     creer_flamby(&flamby);
     apprendre_capacite(&flamby, "Flammeche");
     apprendre_capacite(&flamby, "Lance-flammes");
-
-    for (int i = 0; i < 1000; i++) {
+    int i;
+    for (i = 0; i < 1000; i++) {
         int choix = ChoixAdversaire(&flamby);
         assert(choix >= 0 && choix < 3);
         vus[choix]++;
@@ -106,7 +106,7 @@ static void test_choix_adversaire(void)
     assert(ChoixAdversaire(&muet) == -1);
 }
 
-static void test_relais_equipe(void)
+void test_relais_equipe(void)
 {
     Perso joueur;
     Creature flamby, aquali;
@@ -128,7 +128,7 @@ static void test_relais_equipe(void)
     assert(aquali.pv == 0);
 }
 
-static void test_combat_dresseur(void)
+void test_combat_dresseur(void)
 {
     Perso joueur, dresseur;
     Creature flamby;
@@ -150,7 +150,7 @@ static void test_combat_dresseur(void)
     assert(joueur.equipe_creature[0].pv == 0);
 }
 
-static void test_changer_de_creature(void)
+void test_changer_de_creature(void)
 {
     Perso joueur;
     Creature flamby, aquali, feuillu, sauvage;
@@ -179,7 +179,7 @@ static void test_changer_de_creature(void)
     assert(combat.current_creature_joueur1 == &joueur.equipe_creature[1]);
 }
 
-static void test_fuite(void)
+void test_fuite(void)
 {
     Perso joueur, dresseur;
     Creature flamby, sauvage;
@@ -199,7 +199,7 @@ static void test_fuite(void)
     assert(LeaveFight(&combat) == 0);
 }
 
-static void test_recrutement(void)
+void test_recrutement(void)
 {
     Perso joueur, dresseur;
     Creature flamby, aquali, gros;
@@ -239,7 +239,7 @@ static void test_recrutement(void)
     assert(CreatureRecruit(&combat) == -1);
 }
 
-static int degats_pistolet_a_eau(Creature * cible)
+int degats_pistolet_a_eau(Creature * cible)
 {
     Perso joueur;
     Creature aquali;
@@ -255,7 +255,7 @@ static int degats_pistolet_a_eau(Creature * cible)
     return pv_avant - cible->pv;
 }
 
-static void test_types(void)
+void test_types(void)
 {
     Creature flamby, feuillu, aquali;
 

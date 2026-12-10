@@ -2,7 +2,7 @@
 #include <assert.h>
 #include "progression.h"
 
-static void test_seuils(void)
+void test_seuils(void)
 {
     Creature flamby;
 
@@ -13,7 +13,7 @@ static void test_seuils(void)
     assert(XpGagnee(&flamby) == 30);
 }
 
-static void test_un_niveau(void)
+void test_un_niveau(void)
 {
     Creature flamby;
 
@@ -30,7 +30,7 @@ static void test_un_niveau(void)
     assert(flamby.niveau == 2 && flamby.xp == 0);
 }
 
-static void test_plusieurs_niveaux(void)
+void test_plusieurs_niveaux(void)
 {
     Creature flamby;
 
@@ -42,7 +42,7 @@ static void test_plusieurs_niveaux(void)
     assert(flamby.nb_capacites == 2);
 }
 
-static void test_soin(void)
+void test_soin(void)
 {
     Perso joueur;
     Creature flamby, aquali;
