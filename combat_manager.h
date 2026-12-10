@@ -25,6 +25,8 @@ struct RoundAction {
 };
 
 #define RESULTAT_LIMITE -1
+#define RESULTAT_FUITE -2
+#define RESULTAT_RECRUE -3
 
 typedef struct Combat Combat;
 struct Combat {
@@ -46,9 +48,11 @@ int CreerCombat(Combat * combat, Perso * perso1, Perso * perso2, Creature * crea
 Creature * GetCreatureReady(Perso * perso);
 
 int CreatureAttaque(Combat * combat, Camp camp, int num_capacite);
-void CreatureSwitch(Combat * current_combat);
-void LeaveFight(Combat * current_combat);
-void CreatureRecruit(Combat * current_combat);
+int CreatureSwitch(Combat * combat, Camp camp, int indice);
+int LeaveFight(const Combat * combat);
+int CreatureRecruit(Combat * combat);
+int ChanceRecrutement(const Creature * sauvage);
+int NbCreaturesDebout(const Perso * perso);
 
 int CombatAuto(Combat * combat, int max_rounds);
 int CombatJoueur(Combat * combat);
@@ -57,7 +61,7 @@ void AfficherEtatCombat(const Combat * combat);
 RoundAction ChoseAction(const Combat * combat);
 int ChoseAttaque(const Creature * creature);
 int ChoixAdversaire(const Creature * creature);
-void ChoseNextCreature(Perso * perso);
+int ChoseNextCreature(const Perso * perso, const Creature * actuelle);
 
 void InfligerDegats(Creature * cible, int degats);
 int EstKO(const Creature * creature);
