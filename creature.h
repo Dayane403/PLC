@@ -45,6 +45,7 @@ struct Creature{
 };
 
 int multiplicateur_type(TypeCreature type_attaque, TypeCreature type_cible);
+void creer_creature_sauvage(Creature *c, const Creature modeles[], int nb_modeles, int niveau);
 
 void creer_creature(Creature *c, const char *nom, TypeCreature type,
                     int pv, int attaque, int defense,

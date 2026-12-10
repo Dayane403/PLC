@@ -1,4 +1,5 @@
 #include <stdio.h>
+#include <string.h>
 #include "plugin_loader.h"
 #include "capacite.h"
 
