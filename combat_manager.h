@@ -2,6 +2,7 @@
 #define COMBAT_MANAGER_H
 #include "creature.h"
 #include "perso.h"
+#include "capacite.h"
 
 
 typedef enum TypeCombat TypeCombat;
@@ -28,10 +29,17 @@ struct Combat {
     Creature * current_creature_joueur2;
 };
 
+typedef enum Camp Camp;
+enum Camp {
+    CAMP_JOUEUR,
+    CAMP_ADVERSAIRE
+};
+
+
 int CreerCombat(Combat * combat, Perso * perso1, Perso * perso2, Creature * creature_sauvage, TypeCombat type_combat);
 Creature * GetCreatureReady(Perso * perso);
 
-void CreatureAttaque(Combat * current_combat);
+int CreatureAttaque(Combat * combat, Camp camp, int num_capacite);
 void CreatureSwitch(Combat * current_combat);
 void LeaveFight(Combat * current_combat);
 void CreatureRecruit(Combat * current_combat);

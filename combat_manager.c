@@ -44,12 +44,12 @@ Creature * GetCreatureReady(Perso * perso) {
         return NULL;
     }
     int i = 0;
-    while(EstKO(&perso->equipe_creature[i]) == 1){
-        if(i > perso->nb_creature_equipe) {
-            printf("aucune creature n'est disponible pour le combat");
-            return NULL;
-        }
+    while(i < perso->nb_creature_equipe && EstKO(&perso->equipe_creature[i])) {
         i++;
+    }
+    if(i == perso->nb_creature_equipe) {
+        printf("Aucune creature n'est disponible pour le combat.\n");
+        return NULL;
     }
     return &perso->equipe_creature[i];
 }
@@ -76,4 +76,35 @@ int EstKO(const Creature * creature) {
         return 1;
     }
     return (creature->pv <= 0);
+}
+
+int CreatureAttaque(Combat * combat, Camp camp, int num_capacite) {
+    Creature * attaquant = (camp == CAMP_JOUEUR) ? combat->current_creature_joueur1 : combat->current_creature_joueur2;
+    Creature * cible     = (camp == CAMP_JOUEUR) ? combat->current_creature_joueur2 : combat->current_creature_joueur1;
+    if (EstKO(attaquant) && num_capacite > attaquant->nb_capacites) {
+        printf("L'attaquant est mort ou son attaque n'est pas trouvée.\n");
+        return 0;
+    }
+    Capacite * capacite = trouver_capacite(attaquant->capacites[num_capacite]);
+    
+}
+
+void CreatureSwitch(Combat * current_combat) {
+
+}
+
+void LeaveFight(Combat * current_combat) {
+
+}
+
+void CreatureRecruit(Combat * current_combat) {
+
+}
+
+void ChoseAttaque(Perso * perso) {
+
+}
+
+void ChoseNextCreature(Perso * perso) {
+
 }

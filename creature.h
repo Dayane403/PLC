@@ -14,14 +14,14 @@ typedef enum
     TYPE_ELECTRIQUE
 } TypeCreature;
 
-typedef struct
-{
+typedef struct Apprentissage Apprentissage;
+struct Apprentissage{
     int niveau;
     char nom_capacite[TAILLE_NOM];
-} Apprentissage;
+} ;
 
-typedef struct
-{
+typedef struct Creature Creature;
+struct Creature{
     char nom[TAILLE_NOM];
     TypeCreature type;
 
@@ -40,7 +40,7 @@ typedef struct
 
     Apprentissage apprentissages[NB_APPRENTISSAGES_MAX];
     int nb_apprentissages;
-} Creature;
+};
 
 void creer_creature(Creature *c, const char *nom, TypeCreature type,
                     int pv, int attaque, int defense,
