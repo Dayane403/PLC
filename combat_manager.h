@@ -4,20 +4,27 @@
 #include "perso.h"
 #include "capacite.h"
 
-
 typedef enum TypeCombat TypeCombat;
 enum TypeCombat {
     COMBAT_SAUVAGE,
     COMBAT_DRESSEUR
 };
 
-typedef enum RoundAction RoundAction;
-enum RoundAction {
+typedef enum TypeAction TypeAction;
+enum TypeAction {
     CREATURE_ATK,
     CREATURE_SWITCH,
     LEAVE_FIGHT,
     CREATURE_RECRUIT
 };
+
+typedef struct RoundAction RoundAction;
+struct RoundAction {
+    TypeAction type;
+    int numero;
+};
+
+#define RESULTAT_LIMITE -1
 
 typedef struct Combat Combat;
 struct Combat {
@@ -35,7 +42,6 @@ enum Camp {
     CAMP_ADVERSAIRE
 };
 
-
 int CreerCombat(Combat * combat, Perso * perso1, Perso * perso2, Creature * creature_sauvage, TypeCombat type_combat);
 Creature * GetCreatureReady(Perso * perso);
 
@@ -44,7 +50,13 @@ void CreatureSwitch(Combat * current_combat);
 void LeaveFight(Combat * current_combat);
 void CreatureRecruit(Combat * current_combat);
 
-void ChoseAttaque(Perso * perso);
+int CombatAuto(Combat * combat, int max_rounds);
+int CombatJoueur(Combat * combat);
+
+void AfficherEtatCombat(const Combat * combat);
+RoundAction ChoseAction(const Combat * combat);
+int ChoseAttaque(const Creature * creature);
+int ChoixAdversaire(const Creature * creature);
 void ChoseNextCreature(Perso * perso);
 
 void InfligerDegats(Creature * cible, int degats);
