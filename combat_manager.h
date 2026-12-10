@@ -67,5 +67,6 @@ void InfligerDegats(Creature * cible, int degats);
 int EstKO(const Creature * creature);
 int LireEntier(int min, int max);
 
-
+void ViderLigne(void);
+void FinDeSaisie(void);
 #endif

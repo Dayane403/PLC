@@ -40,22 +40,6 @@ char LireCommande(void) {
     return cmd;
 }
 
-int LireEntier(int min, int max) {
-    int valeur;
-    int lu;
-
-    while (1) {
-        printf("Ton choix (%d-%d) : ", min, max);
-        lu = scanf("%d", &valeur);
-        if (lu == EOF)
-            FinDeSaisie();
-        ViderLigne();
-        if (lu == 1 && valeur >= min && valeur <= max)
-            return valeur;
-        printf("Choix invalide.\n");
-    }
-}
-
 void VerifierCapacites(void) {
     if (trouver_capacite("Charge") == NULL) {
         Capacite charge = {
@@ -159,7 +143,7 @@ int main(void) {
         return 1;
     }
 
-    LireNom(nom, TAILLE_NOM_PERSO);
+    LireNom(nom);
     CreerPerso(&joueur, nom);
     ChoisirStarter(&joueur, modeles);
     AfficherAide(carte.niveau_min_zone);
