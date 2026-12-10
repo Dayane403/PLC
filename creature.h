@@ -11,7 +11,9 @@ typedef enum
     TYPE_FEU,
     TYPE_EAU,
     TYPE_PLANTE,
-    TYPE_ELECTRIQUE
+    TYPE_ELECTRIQUE,
+    TYPE_NORMAL
+
 } TypeCreature;
 
 typedef struct
@@ -41,6 +43,8 @@ typedef struct
     Apprentissage apprentissages[NB_APPRENTISSAGES_MAX];
     int nb_apprentissages;
 } Creature;
+
+int multiplicateur_type(TypeCreature type_attaque, TypeCreature type_cible);
 
 void creer_creature(Creature *c, const char *nom, TypeCreature type,
                     int pv, int attaque, int defense,

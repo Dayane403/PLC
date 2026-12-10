@@ -1,6 +1,7 @@
 #include <stdio.h>
 #include <string.h>
 #include "creature.h"
+#include <stdlib.h>
 
 const char *nom_du_type(TypeCreature type)
 {
@@ -14,6 +15,8 @@ const char *nom_du_type(TypeCreature type)
         return "Plante";
     case TYPE_ELECTRIQUE:
         return "Electrique";
+    case TYPE_NORMAL:
+        return "Normal";
     }
     return "Inconnu";
 }
@@ -95,7 +98,7 @@ void verifier_apprentissages(Creature *c)
 
     for (i = 0; i < c->nb_apprentissages; i++)
     {
-        if (c->apprentissages[i].niveau == c->niveau)
+        if (c->apprentissages[i].niveau <= c->niveau)
             apprendre_capacite(c, c->apprentissages[i].nom_capacite);
     }
 }
@@ -137,5 +140,38 @@ void creer_feuillu(Creature *c)
     ajouter_apprentissage(c, 1, "Charge");
     ajouter_apprentissage(c, 5, "Fouet lianes");
     ajouter_apprentissage(c, 10, "Tempete de feuilles");
+    verifier_apprentissages(c);
+}
+
+int multiplicateur_type(TypeCreature a, TypeCreature c)
+{
+    if (a == TYPE_FEU && c == TYPE_PLANTE)
+        return 200;
+    if (a == TYPE_PLANTE && c == TYPE_EAU)
+        return 200;
+    if (a == TYPE_EAU && c == TYPE_FEU)
+        return 200;
+    if (a == TYPE_ELECTRIQUE && c == TYPE_EAU)
+        return 200;
+
+    if (a == TYPE_FEU && c == TYPE_EAU)
+        return 50;
+    if (a == TYPE_PLANTE && c == TYPE_FEU)
+        return 50;
+    if (a == TYPE_EAU && c == TYPE_PLANTE)
+        return 50;
+    return 100;
+}
+
+void creer_creature_sauvage(Creature *c, const Creature modeles[], int nb_modeles, int niveau)
+{
+    if (nb_modeles <= 0 || niveau < 1)
+        return;
+    *c = modeles[rand() % nb_modeles];
+    c->niveau = niveau;
+    c->pv_max += 3 * (niveau - 1);
+    c->attaque += niveau - 1;
+    c->defense += niveau - 1;
+    c->pv = c->pv_max;
     verifier_apprentissages(c);
 }
