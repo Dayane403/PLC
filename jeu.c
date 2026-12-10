@@ -123,7 +123,9 @@ void AfficherAide(int niveau_zone) {
     printf("        Z zone reservee aux creatures de niveau %d.\n", niveau_zone);
 }
 
-int main(void) {
+int main(int argc, char *argv[]) {
+
+
     Creature modeles[NB_MODELES_MAX];
     Perso joueur;
     Carte carte;
@@ -131,14 +133,25 @@ int main(void) {
     int x = DEPART_X;
     int y = DEPART_Y;
     int jouer = 1;
+    const char * chemin_carte = CHEMIN_CARTE;
+    if (argc > 1) {
+        chemin_carte = argv[1];
+    }
+
 
     srand(time(NULL));
     printf("===== Dresseur de creatures =====\n");
 
     int nb_modeles = ChargerModeles(modeles);
     VerifierCapacites();
-    if (!carte_charger(&carte, CHEMIN_CARTE)) {
-        printf("Impossible de charger %s.\n", CHEMIN_CARTE);
+    if (!carte_charger(&carte, chemin_carte)) {
+        printf("Impossible de charger %s.\n", chemin_carte);
+        decharger_plugins();
+        return 1;
+    }
+
+    if (carte.grille[DEPART_Y][DEPART_X] == '#') {
+        printf("La case de depart (%d, %d) doit etre libre.\n", DEPART_X, DEPART_Y);
         decharger_plugins();
         return 1;
     }
