@@ -8,7 +8,11 @@ recompiler le jeu, sous forme de plugins (`.dll` sous Windows, `.so` sous Linux)
 ## Organisation du code
 
 | Fichier(s) | Rôle |
+<<<<<<< HEAD
 | --- | --- |
+=======
+|---|---|
+>>>>>>> 682cabf1933a0522e03f12d3bec425113fab6309
 | `creature.c/.h` | Structure `Creature`, types (Feu, Eau, Plante, Electrique, Normal), table d'efficacité, apprentissage de capacités par niveau, créatures codées en dur (Flamby, Aquali, Feuillu) |
 | `perso.c/.h` | Personnage : équipe (8 max) et stockage (100 max) |
 | `capacite.c/.h` | Catalogue des capacités (enregistrement, recherche par nom) |
@@ -18,7 +22,12 @@ recompiler le jeu, sous forme de plugins (`.dll` sous Windows, `.so` sous Linux)
 | `editeur.c/.h`, `main_editeur.c` | Éditeur de cartes en console |
 | `plugin_loader.c/.h` | Chargement dynamique des plugins (`LoadLibrary` / `dlopen`) |
 | `plugins/` | Plugins (`voltix_plugin.c`) et `liste.txt` (liste des plugins à charger) |
+<<<<<<< HEAD
 | `jeu.c` | Programme principal |
+=======
+| `jeu.c` | Programme principal (version console) |
+| `gui.c` | Version graphique du jeu (bibliothèque raylib) |
+>>>>>>> 682cabf1933a0522e03f12d3bec425113fab6309
 | `test_*.c`, `main_test.c` | Tests |
 
 ## Compilation (Windows, GCC / MSYS2)
@@ -44,7 +53,34 @@ jeu.exe
 jeu.exe ma_carte.txt
 ```
 
+<<<<<<< HEAD
 ## Jouer
+=======
+## Version graphique (raylib)
+
+`gui.c` est une interface graphique du même jeu : mêmes règles, même moteur
+(`combat_manager.c`, `creature.c`, `carte.c`, plugins...), seul l'affichage change.
+Elle nécessite la bibliothèque gratuite [raylib](https://www.raylib.com).
+
+Installation sous Windows avec MSYS2 (terminal **MSYS2 UCRT64**) :
+
+```text
+pacman -S mingw-w64-ucrt-x86_64-gcc mingw-w64-ucrt-x86_64-raylib
+```
+
+Compilation (toujours dans le terminal UCRT64, depuis le dossier du projet) :
+
+```text
+gcc -std=c99 -Wall -Wextra -o gui.exe gui.c carte.c combat_manager.c creature.c perso.c progression.c plugin_loader.c capacite.c -lraylib -lopengl32 -lgdi32 -lwinmm
+./gui.exe
+```
+
+Contrôles : flèches ou ZQSD pour se déplacer, `C` pour soigner l'équipe au point de départ,
+Échap pour quitter. Les combats se jouent à la souris (Attaquer, Equipe, Fuir, Recruter).
+La version console (`jeu.c`) reste disponible et ne nécessite pas raylib.
+
+## Jouer (version console)
+>>>>>>> 682cabf1933a0522e03f12d3bec425113fab6309
 
 Commandes sur la carte : `z q s d` déplacement, `e` voir l'équipe, `c` soigner l'équipe
 (uniquement au point de départ), `h` aide, `x` quitter.
